@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
+    "web": "npm run build && node scripts/web.cjs",
     "sync": "npm run build && cap sync",
     "android": "npm run build && cap sync android && cd android && ./gradlew assembleDebug",
     "windows": "npm run build && electron-builder --win --x64 --publish never",

@@ -3,6 +3,7 @@ import { dayKey } from "../core/assess";
 import { active, dosesLeft, dosesOn, parseTime } from "../core/meds";
 import { newId } from "../core/state";
 import type { Med } from "../core/types";
+import { isWeb } from "../platform";
 import { Choice, Field, Page, fmtTime, go, useApp } from "./kit";
 
 export function MedList({ manage }: { manage?: boolean }) {
@@ -52,6 +53,7 @@ export function MedForm({ id }: { id?: string }) {
     <Field label={t.medDose} value={m.dose} onInput={(dose) => setM({ ...m, dose })} />
     <Choice label={t.medKind} value={m.kind} options={[["daily", t.daily], ["reliever", t.relieverK]]} onPick={(kind) => setM({ ...m, kind })} />
     {m.kind === "daily" && <Field label={t.medTimes} value={times} onInput={(v) => { setTimes(v); setErr(""); }} error={err === "times" ? t.timesBad : ""} />}
+    {isWeb && m.kind === "daily" && <p>{t.remindWeb}</p>}
     <Field label={t.medCount} value={count} mode="numeric" onInput={(v) => { setCount(v); setErr(""); }} error={err === "count" ? t.countBad : ""} />
     <button class="btn main huge" onClick={save}>{t.save}</button>
     {old && <button class="btn del" onClick={() => { if (confirm(t.medDelNote)) { set((x) => ({ ...x, meds: x.meds.map((y) => (y.id === m.id ? { ...y, gone: true } : y)) })); back(); } }}>{t.del}</button>}

@@ -18,6 +18,14 @@ const KEY = "steady-breath";
 const native = Capacitor.isNativePlatform();
 const desktop = window.desktop;
 export const isPhone = native;
+/** Opened as a web page (Safari, Chrome) or from a Home Screen icon. */
+export const isWeb = !native && !desktop;
+/** An iPhone or iPad browser tab. Its notes are kept apart from those of the Home Screen icon. */
+export const isAppleTab = isWeb && "standalone" in navigator && !(navigator as { standalone?: boolean }).standalone && navigator.maxTouchPoints > 0;
+/** Keeps a copy of the app on the device, so the web version opens without internet. */
+export function keepOffline() {
+  if (isWeb && import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
 
 export async function load(): Promise<string | null> {
   if (desktop) return desktop.load();
@@ -56,7 +64,7 @@ export const print = () => (desktop ? desktop.print() : Promise.resolve(window.p
 /** Replaces every reminder. Returns false when the device does not allow notifications. */
 export async function setReminders(title: string, list: Reminder[]): Promise<boolean> {
   if (desktop) { await desktop.remind(title, list); return true; }
-  if (!native) return list.length === 0;
+  if (!native) return true; // The web version cannot remind; the screens say so.
   const old = await LocalNotifications.getPending();
   if (old.notifications.length) await LocalNotifications.cancel({ notifications: old.notifications.map(({ id }) => ({ id })) });
   if (!list.length) return true;

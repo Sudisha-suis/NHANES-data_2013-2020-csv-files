@@ -11,6 +11,7 @@ const { chromium } = require("playwright"); const fs = require("fs"); const path
     await p.screenshot({ path: file, omitBackground: !square }); await p.close();
   };
   await shot("build/icon.png", 512);
+  await shot("public/icon-180.png", 180, { square: true }); await shot("public/icon-512.png", 512, { square: true });
   await shot("ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png", 1024, { square: true });
   for (const [d, k] of [["mdpi", 1], ["hdpi", 1.5], ["xhdpi", 2], ["xxhdpi", 3], ["xxxhdpi", 4]]) {
     const r = `android/app/src/main/res/mipmap-${d}/`;

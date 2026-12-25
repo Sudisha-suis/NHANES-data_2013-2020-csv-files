@@ -1,9 +1,10 @@
 import { render } from "preact";
 import { App } from "./ui/App";
-import { load } from "./platform";
+import { keepOffline, load } from "./platform";
 import { clean, emptyState } from "./core/state";
 import "./styles.css";
 
+keepOffline();
 const root = document.getElementById("app")!;
 load().then((text) => {
   if (text === null) return render(<App initial={emptyState(navigator.language)} />, root);

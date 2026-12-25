@@ -4,7 +4,7 @@ import { parseTime } from "../core/meds";
 import { emptyState, merge } from "../core/state";
 import type { Contact, Profile, State } from "../core/types";
 import { LANGS } from "../i18n";
-import { giveFile } from "../platform";
+import { giveFile, isAppleTab, isWeb } from "../platform";
 import { Choice, Field, Page, Row, fmtDay, go, lines, useApp } from "./kit";
 
 export function More() {
@@ -46,6 +46,7 @@ export function Plan() {
 export function Reminders({ allowed }: { allowed: boolean }) {
   const { t } = useApp(), [p, put] = useProfile();
   const [v, setV] = useState(p.remindAt), ok = v.trim() === "" || parseTime(v) !== null;
+  if (isWeb) return <Page title={t.reminders}><p>{t.remindWeb}</p></Page>;
   return <Page title={t.reminders}>
     <Field label={t.remindCheck} value={v} error={ok ? "" : t.timesBad} onInput={(x) => { setV(x); if (x.trim() === "") put({ remindAt: "" }); }} />
     <button class="btn main" disabled={!ok} onClick={() => { const x = v.trim() ? parseTime(v) : ""; if (x !== null) { put({ remindAt: x }); setV(x); } }}>{t.save}</button>
@@ -107,6 +108,7 @@ export function Welcome() {
   const { s, t, set } = useApp(), [p, put] = useProfile();
   const [err, setErr] = useState(false), [restore, setRestore] = useState(false), [pw, setPw] = useState("");
   return <main id="main"><h1>{t.welcome}</h1><p>{t.tagline}</p>
+    {isAppleTab && <p class="alarm" role="note">{t.homeScreen}</p>}
     <ul class="promises">{[t.promise1, t.promise2, t.promise3].map((x) => <li key={x}>{x}</li>)}</ul>
     <Choice label={t.language} value={p.lang} options={LANGS.map((l) => [l.id, l.label])} onPick={(lang) => put({ lang })} />
     {t.draftLang && <p class="err">{t.draftLang}</p>}
