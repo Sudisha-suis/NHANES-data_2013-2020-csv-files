@@ -108,7 +108,7 @@ export function Welcome() {
   const { s, t, set } = useApp(), [p, put] = useProfile();
   const [err, setErr] = useState(false), [restore, setRestore] = useState(false), [pw, setPw] = useState("");
   return <main id="main"><h1>{t.welcome}</h1><p>{t.tagline}</p>
-    {isAppleTab && <p class="alarm" role="note">{t.homeScreen}</p>}
+    {isAppleTab && <p class="card">{t.homeScreen}</p>}
     <ul class="promises">{[t.promise1, t.promise2, t.promise3].map((x) => <li key={x}>{x}</li>)}</ul>
     <Choice label={t.language} value={p.lang} options={LANGS.map((l) => [l.id, l.label])} onPick={(lang) => put({ lang })} />
     {t.draftLang && <p class="err">{t.draftLang}</p>}
