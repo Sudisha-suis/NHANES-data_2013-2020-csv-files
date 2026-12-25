@@ -7,7 +7,7 @@ Searched 25 December 2026: Google Play (US, UK, Germany, India, Spain, France, N
 | App | From | Google Play rating | Main limit |
 |---|---|---|---|
 | myCOPD / my mhealth | UK | 2.9 (208 ratings) | "Not a public sign-up service": a care team must give access |
-| Kaia COPD | Germany | 4.4 (257) | Well liked, but needs a prescription code in Germany |
+| Kaia COPD | Germany | 4.4 (257) | Well liked, but its listing asks for a prescription code, and Germany [refused it permanent listing in May 2024][6] as an app paid for on prescription |
 | COPD-Fitmacher | Germany | 4.4 (52) | Exercise only, German; step counter often fails |
 | COPD Pocket Consultant | USA | 4.0 (41) | Reviews report blank pages, videos not playing, lost medicine list |
 | COPDhub | NHS Wales / England | 3.9 (15, Wales) | Made for NHS patients |
@@ -17,6 +17,7 @@ Searched 25 December 2026: Google Play (US, UK, Germany, India, Spain, France, N
 | docOPD | India | 4.2 (156) | A doctor-booking service, not a COPD app |
 | Bezzy COPD | USA | 4.2 (37) | Community, not self-management |
 | COPD Tracker | – | no rating | Sign-up and paid extras ($1.99–$119.99) |
+| Clinitouch, Luscii | UK / Netherlands | not checked | With COPDhub and myCOPD, the four that [NICE lets the NHS use][7] while evidence is collected |
 | MonitAir COPD | Netherlands | no rating | Flare-up prediction, CE-marked |
 
 **Windows:** only a slide-style "COPD – An Overview" and Safey COPD (for its own spirometer) turned up. myCOPD can be used in a web browser.
@@ -49,3 +50,5 @@ Searched 25 December 2026: Google Play (US, UK, Germany, India, Spain, France, N
 [3]: https://consensus.app/papers/details/w:17f92887-5814-4d07-a899-1efe65535a5b/?utm_source=claude_desktop
 [4]: https://consensus.app/papers/details/w:244697b4-5a99-4137-9284-8d71d009bcd9/?utm_source=claude_desktop
 [5]: https://consensus.app/papers/details/w:5702d3a6-6648-4657-a2df-0b60f8f1dc76/?utm_source=claude_desktop
+[6]: https://www.chiesi.de/kaia-copd-diga-erh%C3%A4lt-keine-dauerhafte-listung-vom-bfarm
+[7]: https://www.nice.org.uk/guidance/htg736/chapter/1-Recommendations
